@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌤️ Clima Dashboard
 
-## Getting Started
+Dashboard meteorológico moderno com busca de clima para qualquer cidade do mundo, desenvolvido como dev challenge.
 
-First, run the development server:
+---
+
+## ✨ Funcionalidades
+
+- **Seleção em cascata** — escolha País → Estado → Cidade para buscar o clima de qualquer lugar do mundo
+- **Card hero dinâmico** — gradiente de fundo que muda conforme a temperatura (frio, ameno, quente, muito quente)
+- **Métricas em tempo real** — umidade, vento, visibilidade e sensação térmica
+- **Previsão de 7 dias** — ícones do tempo + temperatura mín/máx por dia
+- **Gráfico de área** — variação de temperatura nas últimas 24h
+- **Skeleton loading** — em todos os componentes durante o carregamento
+
+---
+
+## 🛠️ Stack
+
+| Tecnologia | Uso |
+|---|---|
+| [Next.js 16](https://nextjs.org) | Framework (App Router) |
+| [React 19](https://react.dev) | Interface |
+| [Tailwind CSS v4](https://tailwindcss.com) | Estilização |
+| [Recharts](https://recharts.org) | Gráfico de temperatura |
+| [lucide-react](https://lucide.dev) | Ícones |
+| [Open-Meteo](https://open-meteo.com) | API de clima (gratuita, sem token) |
+| [CountriesNow](https://countriesnow.space) | API de países, estados e cidades |
+
+---
+
+## 🚀 Como rodar localmente
 
 ```bash
+# Clone o repositório
+git clone https://github.com/LudVaz/clima-dashboard.git
+cd clima-dashboard
+
+# Instale as dependências
+npm install
+
+# Inicie o servidor de desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🗂️ Estrutura do projeto
 
-## Learn More
+```
+clima-dashboard/
+├── app/
+│   ├── api/
+│   │   ├── clima/route.js        # Proxy → Open-Meteo forecast
+│   │   └── locations/route.js    # Proxy → CountriesNow + geocoding
+│   ├── page.tsx                  # Página principal
+│   ├── layout.tsx
+│   └── globals.css
+└── components/
+    ├── LocationSelector.jsx      # 3 selects em cascata (País/Estado/Cidade)
+    ├── WeatherHero.jsx           # Card hero com gradiente dinâmico
+    ├── WeatherMetrics.jsx        # Grid 2×2 de métricas
+    ├── WeekForecast.jsx          # Previsão dos 7 dias
+    └── TemperatureChart.jsx      # Gráfico de área (Recharts)
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌡️ Gradientes por temperatura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Faixa | Gradiente |
+|---|---|
+| Abaixo de 15°C | Índigo → Roxo |
+| 15°C – 25°C | Verde-azulado → Ciano |
+| 25°C – 35°C | Laranja → Âmbar |
+| Acima de 35°C | Vermelho → Laranja |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔌 APIs utilizadas
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Todas as APIs são **gratuitas e sem necessidade de token**.
+
+- **Open-Meteo Forecast** — dados de clima atual, histórico de 24h e previsão de 7 dias
+- **Open-Meteo Geocoding** — conversão de nome de cidade para coordenadas (lat/lon)
+- **CountriesNow** — listagem de países, estados e cidades para a seleção em cascata
+
+---
+
+## 📦 Scripts
+
+```bash
+npm run dev      # Servidor de desenvolvimento
+npm run build    # Build de produção
+npm run start    # Inicia o build de produção
+npm run lint     # Lint do código
+```
+
+---
+
+Desenvolvido por [LudVaz](https://github.com/LudVaz)
